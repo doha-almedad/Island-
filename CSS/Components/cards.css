@@ -1,0 +1,24 @@
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:linear-gradient(#fffaf0,var(--parch));border:1px solid var(--tan);border-radius:var(--r);padding:1.2rem 1.3rem;
+  box-shadow:0 6px 18px rgba(90,60,20,.12)}
+.card p{font-size:.98rem;color:var(--muted)}
+/* إطار مزخرف بلون الخريطة */
+.frame{--c:var(--green);position:relative;border:4px solid var(--c);border-radius:20px;background:var(--parch);
+  box-shadow:inset 0 0 0 3px var(--parch),inset 0 0 0 4.5px var(--c),0 8px 22px rgba(60,40,10,.2);
+  padding:.8rem .8rem 1.1rem;text-align:center;transition:transform .2s,box-shadow .2s}
+.frame:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 3px var(--parch),inset 0 0 0 4.5px var(--c),0 0 26px rgba(var(--gold-rgb),.7)}
+.frame::before,.frame::after{content:"";position:absolute;width:14px;height:14px;background:var(--c);transform:rotate(45deg);
+  box-shadow:0 0 8px rgba(var(--gold-rgb),.9)}
+.frame::before{top:-9px;right:calc(50% - 7px)} .frame::after{bottom:-9px;right:calc(50% - 7px)}
+.frame .art{border-radius:12px;overflow:hidden;margin-bottom:.6rem}
+.frame h3{color:var(--c);margin:.2rem 0}
+.frame p{margin:0 auto .8rem}
+/* لوحة خشبية */
+.sign{display:inline-block;padding:.05rem .9rem;border:2px solid #4f2f12;border-radius:8px;color:#fbeed0;
+  font:700 1.05rem/1.6 "Amiri",serif;background:linear-gradient(#9a6a3a,#74461f);box-shadow:0 3px 6px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.25)}
+.tag{display:inline-block;font-size:.85rem;padding:0 .8rem;border-radius:99px;background:var(--parch2);border:1px solid var(--tan)}
+.tag.on{background:#3f7d4e;color:#fff;border-color:#9fe0b3;box-shadow:0 0 10px rgba(120,230,160,.7)}
+.bar{height:12px;border-radius:9px;background:var(--parch2);border:1px solid var(--tan);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f4b73f,#ffe08a);box-shadow:0 0 10px rgba(var(--gold-rgb),.9)}
+form.ship-form{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+form.ship-form input{flex:1;min-width:160px;padding:.5rem .9rem;border:2px solid var(--tan);border-radius:12px;background:#fffdf7;color:var(--ink);font:inherit}

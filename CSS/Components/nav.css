@@ -1,0 +1,8 @@
+.top{position:sticky;top:0;z-index:20;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  padding:.6rem 1.4rem;background:linear-gradient(#08182a,#0e2d44);border-bottom:2px solid rgba(var(--gold-rgb),.6);
+  box-shadow:0 4px 18px rgba(var(--gold-rgb),.25)}
+.brand{font:700 1.7rem "Amiri",serif;color:#ffe6a8;text-decoration:none;text-shadow:0 0 14px rgba(var(--gold-rgb),.8)}
+nav{display:flex;gap:.3rem;flex-wrap:wrap}
+nav a{color:#d6e6e8;text-decoration:none;padding:.3rem 1rem;border-radius:99px;font-weight:500;transition:.2s}
+nav a:hover{color:#fff;text-shadow:0 0 10px rgba(var(--gold-rgb),.9)}
+nav a[aria-current="page"]{color:#3b2506;background:linear-gradient(#ffe08a,#f1ac3b);box-shadow:0 0 16px rgba(var(--gold-rgb),.8)}
