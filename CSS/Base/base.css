@@ -1,0 +1,15 @@
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;color:var(--ink);font:400 18px/1.9 "Tajawal",system-ui,sans-serif;
+  background:radial-gradient(circle at 15% 0%,#fffaf0,transparent 55%),var(--parch)}
+h1,h2,h3{font-family:"Amiri","Tajawal",serif;line-height:1.5;margin:0 0 .4em;color:var(--ink)}
+h1{font-size:clamp(2.2rem,6vw,3.6rem)} h2{font-size:1.9rem} h3{font-size:1.3rem}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--teal)}
+main{padding-bottom:6rem}
+.wrap{max-width:1040px;margin:0 auto;padding:1.5rem 1.2rem}
+section.block{margin:2.6rem 0}
+.note{font-size:.92rem;color:var(--muted)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (max-width:560px){body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
