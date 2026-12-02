@@ -7,19 +7,161 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<!-- base -->
-<link rel="stylesheet" href="css/base/tokens.css">
-<link rel="stylesheet" href="css/base/base.css">
-<!-- components -->
-<link rel="stylesheet" href="css/components/buttons.css">
-<link rel="stylesheet" href="css/components/nav.css">
-<link rel="stylesheet" href="css/components/cards.css">
-<link rel="stylesheet" href="css/components/sea.css">
-<link rel="stylesheet" href="css/components/guide.css">
-<!-- pages -->
-<link rel="stylesheet" href="css/pages/home.css">
-<link rel="stylesheet" href="css/pages/maps.css">
-<link rel="stylesheet" href="css/pages/island.css">
+<style>
+/* css/base/tokens.css */
+:root{
+  --night:#08182a; --night2:#12405a; --teal:#2f7f8f; --sea1:#8fd0d2; --sea2:#2f7f8f;
+  --parch:#f8f0df; --parch2:#efe1c3; --tan:#dcc9a0;
+  --ink:#4a3320; --muted:#7b6548;
+  --gold:#f4b73f; --gold-rgb:255,184,64;
+  --wood:#8a5a2f; --wood2:#6b4220;
+  --green:#3f7d4e; --blue:#3b73a8; --red:#a63a35; --purple:#6b4aa0;
+  --r:18px; color-scheme:light;
+}
+
+/* css/base/base.css */
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;color:var(--ink);font:400 18px/1.9 "Tajawal",system-ui,sans-serif;
+  background:radial-gradient(circle at 15% 0%,#fffaf0,transparent 55%),var(--parch)}
+h1,h2,h3{font-family:"Amiri","Tajawal",serif;line-height:1.5;margin:0 0 .4em;color:var(--ink)}
+h1{font-size:clamp(2.2rem,6vw,3.6rem)} h2{font-size:1.9rem} h3{font-size:1.3rem}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--teal)}
+main{padding-bottom:6rem}
+.wrap{max-width:1040px;margin:0 auto;padding:1.5rem 1.2rem}
+section.block{margin:2.6rem 0}
+.note{font-size:.92rem;color:var(--muted)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (max-width:560px){body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* css/components/buttons.css */
+/* أزرار مضيئة: توهّج ذهبي ينبض بهدوء */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;
+  padding:.5rem 1.7rem;border:1px solid #ffe6a8;border-radius:99px;cursor:pointer;text-decoration:none;
+  font:700 1.05rem "Tajawal",sans-serif;color:#3b2506;text-shadow:0 1px 0 rgba(255,255,255,.45);
+  background:linear-gradient(180deg,#ffe08a,#f5b341 55%,#dc902a);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 14px rgba(var(--gold-rgb),.7),0 0 34px rgba(var(--gold-rgb),.4);
+  animation:glow 3.2s ease-in-out infinite;transition:transform .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 22px rgba(var(--gold-rgb),.95),0 0 52px rgba(var(--gold-rgb),.6)}
+.btn:active{transform:translateY(0)}
+.btn.sm{min-height:40px;padding:.25rem 1.2rem;font-size:.98rem}
+.btn.ghost{color:#fdf1d6;background:rgba(255,255,255,.08);border:1.5px solid rgba(var(--gold-rgb),.85);text-shadow:none;
+  box-shadow:0 0 12px rgba(var(--gold-rgb),.45),inset 0 0 12px rgba(var(--gold-rgb),.18)}
+.btn.line{color:var(--ink);background:transparent;border:2px solid var(--gold);text-shadow:none;
+  box-shadow:0 0 10px rgba(var(--gold-rgb),.4)}
+.btn[aria-pressed="true"]{background:linear-gradient(180deg,#2a6f80,#12405a);color:#ffe9b0;border-color:#ffe6a8;text-shadow:none;
+  box-shadow:0 0 16px rgba(var(--gold-rgb),.7),inset 0 0 10px rgba(255,255,255,.15)}
+@keyframes glow{50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 20px rgba(var(--gold-rgb),.95),0 0 46px rgba(var(--gold-rgb),.55)}}
+
+/* css/components/nav.css */
+.top{position:sticky;top:0;z-index:20;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  padding:.6rem 1.4rem;background:linear-gradient(#08182a,#0e2d44);border-bottom:2px solid rgba(var(--gold-rgb),.6);
+  box-shadow:0 4px 18px rgba(var(--gold-rgb),.25)}
+.brand{font:700 1.7rem "Amiri",serif;color:#ffe6a8;text-decoration:none;text-shadow:0 0 14px rgba(var(--gold-rgb),.8)}
+nav{display:flex;gap:.3rem;flex-wrap:wrap}
+nav a{color:#d6e6e8;text-decoration:none;padding:.3rem 1rem;border-radius:99px;font-weight:500;transition:.2s}
+nav a:hover{color:#fff;text-shadow:0 0 10px rgba(var(--gold-rgb),.9)}
+nav a[aria-current="page"]{color:#3b2506;background:linear-gradient(#ffe08a,#f1ac3b);box-shadow:0 0 16px rgba(var(--gold-rgb),.8)}
+
+/* css/components/cards.css */
+.grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:linear-gradient(#fffaf0,var(--parch));border:1px solid var(--tan);border-radius:var(--r);padding:1.2rem 1.3rem;
+  box-shadow:0 6px 18px rgba(90,60,20,.12)}
+.card p{font-size:.98rem;color:var(--muted)}
+/* إطار مزخرف بلون الخريطة */
+.frame{--c:var(--green);position:relative;border:4px solid var(--c);border-radius:20px;background:var(--parch);
+  box-shadow:inset 0 0 0 3px var(--parch),inset 0 0 0 4.5px var(--c),0 8px 22px rgba(60,40,10,.2);
+  padding:.8rem .8rem 1.1rem;text-align:center;transition:transform .2s,box-shadow .2s}
+.frame:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 3px var(--parch),inset 0 0 0 4.5px var(--c),0 0 26px rgba(var(--gold-rgb),.7)}
+.frame::before,.frame::after{content:"";position:absolute;width:14px;height:14px;background:var(--c);transform:rotate(45deg);
+  box-shadow:0 0 8px rgba(var(--gold-rgb),.9)}
+.frame::before{top:-9px;right:calc(50% - 7px)} .frame::after{bottom:-9px;right:calc(50% - 7px)}
+.frame .art{border-radius:12px;overflow:hidden;margin-bottom:.6rem}
+.frame h3{color:var(--c);margin:.2rem 0}
+.frame p{margin:0 auto .8rem}
+/* لوحة خشبية */
+.sign{display:inline-block;padding:.05rem .9rem;border:2px solid #4f2f12;border-radius:8px;color:#fbeed0;
+  font:700 1.05rem/1.6 "Amiri",serif;background:linear-gradient(#9a6a3a,#74461f);box-shadow:0 3px 6px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.25)}
+.tag{display:inline-block;font-size:.85rem;padding:0 .8rem;border-radius:99px;background:var(--parch2);border:1px solid var(--tan)}
+.tag.on{background:#3f7d4e;color:#fff;border-color:#9fe0b3;box-shadow:0 0 10px rgba(120,230,160,.7)}
+.bar{height:12px;border-radius:9px;background:var(--parch2);border:1px solid var(--tan);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f4b73f,#ffe08a);box-shadow:0 0 10px rgba(var(--gold-rgb),.9)}
+form.ship-form{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+form.ship-form input{flex:1;min-width:160px;padding:.5rem .9rem;border:2px solid var(--tan);border-radius:12px;background:#fffdf7;color:var(--ink);font:inherit}
+
+/* css/components/sea.css */
+.sea{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/11;min-height:340px;border:4px solid var(--wood2);
+  background:linear-gradient(180deg,#a9dcd6 0%,var(--sea1) 30%,var(--sea2) 100%);box-shadow:0 10px 28px rgba(30,60,70,.35)}
+.sea::before{content:"";position:absolute;inset:0;opacity:.5;
+  background:repeating-radial-gradient(ellipse at 30% 120%,transparent 0 22px,rgba(255,255,255,.35) 23px 25px)}
+.sea-title{position:absolute;top:.8rem;right:50%;transform:translateX(50%);z-index:3;font-size:1.4rem;padding:.1rem 1.6rem}
+.isle{position:absolute;transform:translate(50%,-50%);width:clamp(96px,17vw,150px);border:0;padding:0;background:none;cursor:pointer;z-index:2;
+  display:flex;flex-direction:column;align-items:center;transition:transform .2s,filter .2s}
+.isle svg{width:100%;height:auto;filter:drop-shadow(0 6px 5px rgba(0,40,50,.35))}
+.isle .sign{margin-top:-.3rem;font-size:.95rem}
+.isle:hover,.isle[aria-pressed="true"]{transform:translate(50%,-54%) scale(1.06);filter:drop-shadow(0 0 14px rgba(var(--gold-rgb),1))}
+.isle[aria-pressed="true"] .sign{box-shadow:0 0 16px rgba(var(--gold-rgb),1)}
+.ship{position:absolute;width:clamp(34px,6vw,54px);z-index:1;animation:bob 4.5s ease-in-out infinite}
+.ship svg{width:100%;height:auto}
+.compass{position:absolute;bottom:.8rem;left:.8rem;width:54px;opacity:.9;filter:drop-shadow(0 0 8px rgba(var(--gold-rgb),.9))}
+@keyframes bob{50%{transform:translateY(-7px) rotate(2deg)}}
+
+/* css/components/guide.css */
+.guide-btn{position:fixed;inset-inline-start:1rem;bottom:1rem;z-index:30;width:68px;height:68px;border-radius:50%;padding:0;cursor:pointer;
+  border:3px solid #ffe6a8;background:radial-gradient(circle at 35% 30%,#ff9a62,#d9422b 70%);
+  box-shadow:0 0 18px rgba(var(--gold-rgb),.95),0 0 44px rgba(var(--gold-rgb),.5);animation:glow 3.2s ease-in-out infinite}
+.guide-btn svg{width:100%;height:100%}
+.guide{position:fixed;inset-inline-start:1rem;bottom:5.6rem;z-index:30;width:min(340px,calc(100vw - 2rem));
+  background:linear-gradient(#fffaf0,var(--parch));border:3px solid var(--wood);border-radius:var(--r);box-shadow:0 0 24px rgba(var(--gold-rgb),.55)}
+.guide[hidden]{display:none}
+.guide-head{display:flex;justify-content:space-between;align-items:center;padding:.6rem 1rem;border-bottom:1px solid var(--tan)}
+.guide-head button{background:none;border:0;color:var(--teal);cursor:pointer;font:inherit}
+.guide-log{max-height:200px;overflow:auto;padding:.8rem 1rem;font-size:.98rem}
+.guide-opts{display:flex;flex-wrap:wrap;gap:.5rem;padding:0 1rem 1rem}
+
+/* css/pages/home.css */
+.hero{position:relative;padding:4.5rem 1.5rem 11rem;color:#fdf1d6;overflow:hidden;text-align:center;
+  background:
+   radial-gradient(2px 2px at 8% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 22% 55%,#ffe9b0,transparent),
+   radial-gradient(2px 2px at 35% 15%,#fff,transparent),radial-gradient(1.5px 1.5px at 48% 40%,#fff,transparent),
+   radial-gradient(2px 2px at 63% 22%,#ffe9b0,transparent),radial-gradient(1.5px 1.5px at 76% 50%,#fff,transparent),
+   radial-gradient(2px 2px at 90% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 14% 78%,#fff,transparent),
+   radial-gradient(circle at 82% 26%,rgba(255,214,120,.55),transparent 16%),
+   radial-gradient(ellipse at 50% 100%,rgba(244,183,63,.35),transparent 60%),
+   linear-gradient(#06142a,#0f3550 70%,#1e5a6c)}
+.hero h1{color:#ffe6a8;text-shadow:0 0 24px rgba(var(--gold-rgb),.75)}
+.hero p{margin-inline:auto;color:#e8dcc0}
+.hero.small{padding:3rem 1.5rem 8rem}
+.hero::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:130px;background-size:100% 100%;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath fill='%23f8f0df' d='M0 160V112h90V92h40v20h60V72c0-30 50-30 50 0v40h70V62h14V42l7-12 7 12v20h14v50h80V97h60c0-35 70-35 70 0v15h90V82h50V52l8-14 8 14v30h40v30h110V92h70c0-40 80-40 80 0v20h90V72h14V50l7-14 7 14v22h14v40h100v48z'/%3E%3C/svg%3E")}
+.lantern{position:absolute;width:10px;height:14px;border-radius:4px;background:#ffcf6b;box-shadow:0 0 18px 8px rgba(var(--gold-rgb),.7);animation:bob 5s ease-in-out infinite}
+.hero .actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.journal{display:grid;gap:1rem}
+.journal .card{border:3px solid var(--wood);box-shadow:0 0 18px rgba(var(--gold-rgb),.35)}
+.news{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.news li{padding:.5rem 1rem;border-radius:12px;background:var(--parch2);border-inline-start:5px solid var(--gold)}
+
+/* css/pages/maps.css */
+.switch{display:flex;gap:.6rem;margin:1rem 0}
+.isle-card{margin-top:1.2rem}
+.crumb{font-size:.95rem;margin-bottom:1rem}
+
+/* css/pages/island.css */
+.zones{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.plaque{position:relative;padding:1.2rem 1.3rem 1.3rem;border-radius:16px;border:3px solid var(--wood2);color:#fbeed0;
+  background:linear-gradient(#92622f,#6e431d);box-shadow:0 6px 14px rgba(40,20,0,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+.plaque h3{color:#ffe6a8;text-shadow:0 0 10px rgba(var(--gold-rgb),.6)}
+.plaque p{color:#f1ddb8;font-size:.97rem}
+.plaque .soon{font-size:.9rem;color:#e7cf9d}
+.lesson{background:linear-gradient(#fffaf0,var(--parch));border:3px solid var(--wood);border-radius:var(--r);padding:1.4rem;margin-top:1.4rem;
+  box-shadow:0 0 22px rgba(var(--gold-rgb),.4)}
+.lesson .q{margin:1rem 0}
+.lesson label{display:block;padding:.35rem 0;cursor:pointer}
+.msg{font-weight:700;margin-top:.6rem}
+
+</style>
 </head>
 <body>
 <header class="top">
@@ -41,23 +183,252 @@
   <div class="guide-opts" id="guideOpts"></div>
 </section>
 
-<!-- core -->
-<script src="js/core/util.js"></script>
-<script src="js/core/state.js"></script>
-<!-- data -->
-<script src="js/data/maps.js"></script>
-<script src="js/data/content.js"></script>
-<!-- ui -->
-<script src="js/ui/art.js"></script>
-<!-- views -->
-<script src="js/views/home.js"></script>
-<script src="js/views/maps.js"></script>
-<script src="js/views/island.js"></script>
-<script src="js/views/challenges.js"></script>
-<script src="js/views/profile.js"></script>
-<!-- components + start -->
-<script src="js/components/guide.js"></script>
-<script src="js/core/router.js"></script>
-<script src="js/main.js"></script>
+<script>
+/* js/core/util.js */
+/* أدوات عامة */
+window.App = { views: {} };
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const wrap = html => `<div class="wrap">${html}</div>`;
+
+/* js/core/state.js */
+/* حفظ التقدم في المتصفح (مع حماية من فشل التخزين) */
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem('lit-state')) || {}; } catch (e) { return {}; } },
+  set(s) { try { localStorage.setItem('lit-state', JSON.stringify(s)); } catch (e) {} }
+};
+let state = Object.assign({ visited: false, done: {}, last: null, mode: 'visual', ship: null }, store.get());
+const save = () => store.set(state);
+
+/* js/data/maps.js */
+/* الخرائط والجزر — بيانات تجريبية. x و y نسبة مئوية داخل البحر */
+const MAPS = [
+  { id: 'language', name: 'علوم اللغة', c: 'var(--green)', blurb: 'النحو والصرف والبلاغة وأدوات الكلام.',
+    islands: [
+      { id: 'grammar', name: 'النحو', x: 26, y: 42, council: 'مجلس الإعراب' },
+      { id: 'rhetoric', name: 'البلاغة', x: 66, y: 34, council: 'مجلس البيان' },
+      { id: 'research', name: 'البحث', x: 50, y: 74, council: 'مجلس البحث' } ] },
+  { id: 'heritage', name: 'التراث', c: 'var(--red)', blurb: 'نصوص الأولين وأخبارهم ومصادرهم.',
+    islands: [
+      { id: 'poetry-old', name: 'الشعر القديم', x: 30, y: 45, council: 'مجلس الرواة' },
+      { id: 'reading', name: 'القراءة', x: 70, y: 62, council: 'مجلس القراء' } ] },
+  { id: 'literature', name: 'الأدب', c: 'var(--blue)', blurb: 'الشعر والنثر والسرد، قراءةً وكتابة.',
+    islands: [
+      { id: 'writing', name: 'الكتابة', x: 34, y: 40, council: 'مجلس الكتّاب' },
+      { id: 'story', name: 'السرد', x: 68, y: 58, council: 'مجلس الحكاية' } ] },
+  { id: 'unknown', name: 'المجهولة', c: 'var(--purple)', blurb: 'خريطة لم تُحدَّد وظيفتها بعد.', islands: [] }
+];
+const ISLANDS = MAPS.flatMap(m => m.islands.map(i => ({ ...i, map: m.id })));
+/* أعداد السفن والأعضاء تجريبية؛ تأتي لاحقًا من الخادم */
+ISLANDS.forEach((i, n) => { i.ships = 2 + (n * 3) % 7; i.active = 10 + (n * 17) % 40; });
+const mapOf = id => MAPS.find(m => m.id === id);
+const islandOf = id => ISLANDS.find(i => i.id === id);
+const nextIsland = () => ISLANDS.find(i => !state.done[i.id]) || ISLANDS[0];
+
+/* js/data/content.js */
+/* محتوى تجريبي: المناطق والدرس والرحلات والأخبار */
+const ZONES = [
+  ['lessons', 'دار الدروس', 'مسارات ودروس منظمة تقرؤها وتحفظ تقدمك فيها.'],
+  ['library', 'خزانة الكتب والملخصات', 'كتب ومقالات وملخصات ومراجع تحفظها في مكتبتك.'],
+  ['portico', 'رواق النصوص', 'تمارين وتطبيقات عملية، وتنشر فيه محاولاتك.'],
+  ['council', 'مجلس النقاش', 'اسأل وناقش وردّ.'],
+  ['diwan', 'ديوان الأعضاء', 'أعمال أدبية منشورة؛ انشر واقرأ.'],
+  ['news', 'لوحة أخبار الجزيرة', 'مستجدات المحتوى والفعاليات.']
+];
+const LESSON = {
+  title: 'الفاعل والمفعول به',
+  text: 'الفاعل اسم مرفوع يدل على من قام بالفعل، والمفعول به اسم منصوب يقع عليه الفعل. في جملة «كتب الطالبُ الدرسَ» الطالب فاعل، والدرس مفعول به.',
+  q: 'في جملة «قرأتِ الفتاةُ القصةَ»، ما إعراب كلمة «القصة»؟',
+  opts: ['فاعل مرفوع', 'مفعول به منصوب', 'مبتدأ مرفوع'], ok: 1
+};
+const TRIPS = [
+  { id: 't1', name: 'رحلة الكتّاب الأولى', island: 'writing', status: 'قادمة', level: 'مبتدئ', tasks: 'مهام كتابية', when: 'تُعلن المواعيد لاحقًا', ships: 6, members: 24 },
+  { id: 't2', name: 'عبور بحر الإعراب', island: 'grammar', status: 'جارية', level: 'متوسط', tasks: 'تمارين إعراب', when: 'تُعلن المواعيد لاحقًا', ships: 9, members: 41 },
+  { id: 't3', name: 'رحلة الرواة', island: 'poetry-old', status: 'سابقة', level: 'مبتدئ', tasks: 'قراءة وتلخيص', when: 'انتهت', ships: 5, members: 19 }
+];
+const NEWS = ['أُضيف درس جديد في دار دروس النحو.', 'مجلس البيان يفتح باب النقاش حول التشبيه.', 'موعد رحلة الكتّاب الأولى قريبًا.'];
+const ANSWERS = {
+  'من أين أبدأ؟': 'ابدأ بجزيرة النحو: افتح دار الدروس، ثم أنجز التمرين.',
+  'ما الفرق بين الرواق والديوان؟': 'الرواق للتمارين والمحاولات، والديوان لنشر الأعمال الأدبية.',
+  'هل يجب أن أشارك في رحلة؟': 'لا. المشاركة اختيارية، والتعلم الهادئ متاح دائمًا.'
+};
+
+/* js/ui/art.js */
+/* رسومات SVG مضمّنة: جزر وسفن وخرائط ومرشد */
+const LAND = ['#5d9a5b', '#7aa65a', '#4f8f6a', '#9aa95a'];
+const isleSVG = n => `<svg viewBox="0 0 140 112" aria-hidden="true">
+  <ellipse cx="70" cy="90" rx="66" ry="17" fill="#f0e2b4"/>
+  <path d="M10 82C12 54 40 38 70 38s58 16 60 44c0 14-28 22-60 22S8 96 10 82Z" fill="${LAND[n % 4]}"/>
+  <circle cx="40" cy="62" r="11" fill="#2f6b43"/><circle cx="102" cy="58" r="13" fill="#2f6b43"/>
+  <rect x="61" y="24" width="18" height="42" fill="#f3e7c6"/><path d="M58 26h24L70 8Z" fill="#c8793a"/>
+  <rect x="67" y="40" width="6" height="9" rx="3" fill="#ffcf6b"/></svg>`;
+const shipSVG = () => `<svg viewBox="0 0 60 50" aria-hidden="true"><path d="M4 36h52l-8 10H12Z" fill="#7b4a22"/>
+  <path d="M30 6v30" stroke="#5a3417" stroke-width="2"/><path d="M32 8c14 6 18 16 18 26H32Z" fill="#f8eed4"/>
+  <path d="M28 12c-8 5-12 12-12 22h12Z" fill="#efe0b8"/></svg>`;
+const compassSVG = () => `<svg class="compass" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="#f4b73f" stroke-width="2"/>
+  <path d="M30 6l6 24-6 24-6-24Z" fill="#f4b73f"/><path d="M6 30l24-6 24 6-24 6Z" fill="#ffe6a8" opacity=".8"/></svg>`;
+const mapArt = (color, n) => `<svg viewBox="0 0 200 130" role="img" aria-hidden="true" style="display:block;width:100%">
+  <rect width="200" height="130" fill="#f3e6c6"/><rect width="200" height="130" fill="${color}" opacity=".12"/>
+  <path d="M20 100C50 60 80 110 110 70S160 40 182 24" fill="none" stroke="#7b6548" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <circle cx="50" cy="${70 + n * 3}" r="7" fill="${color}"/><circle cx="110" cy="70" r="7" fill="${color}"/><circle cx="170" cy="30" r="7" fill="${color}"/>
+  <path d="M40 112h40v8H40zM130 100h50v8h-50z" fill="#cdb98c"/></svg>`;
+const mascotSVG = () => `<svg viewBox="0 0 68 68" aria-hidden="true"><path d="M34 14c-2-7 3-10 8-10-1 6-4 9-8 10Z" fill="#4f9a4f"/>
+  <circle cx="26" cy="34" r="7" fill="#fff"/><circle cx="42" cy="34" r="7" fill="#fff"/>
+  <circle cx="27" cy="35" r="3.5" fill="#222"/><circle cx="43" cy="35" r="3.5" fill="#222"/>
+  <path d="M28 48c4 4 8 4 12 0" fill="none" stroke="#7a2312" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+const mapCard = (m, n, href) => `<article class="frame" style="--c:${m.c}">
+  <div class="art">${mapArt(m.c, n)}</div><h3>${m.name}</h3><p>${m.blurb}</p>
+  <a class="btn sm" href="${href}">انتقل إلى الخريطة</a></article>`;
+
+/* js/views/home.js */
+App.views.home = () => {
+  const returning = state.visited;
+  state.visited = true; save();
+  const j = nextIsland(), total = ISLANDS.length, done = Object.keys(state.done).length;
+  const lanterns = [[10, 30], [28, 58], [52, 24], [72, 52], [90, 34]].map(([x, y], n) =>
+    `<span class="lantern" style="right:${x}%;top:${y}%;animation-delay:${n * .8}s"></span>`).join('');
+  const hero = returning
+    ? `<h1>أهلًا بعودتك</h1><p>أنجزت ${done} من ${total} جزر.</p><div class="bar" style="max-width:340px;margin:0 auto 1rem"><i style="width:${done / total * 100}%"></i></div>
+       <div class="actions"><a class="btn" href="#island/${j.id}">أكمل من حيث توقفت</a><button class="btn ghost" data-guide>اسأل مرشدك</button></div>`
+    : `<h1>أهلًا بك في الموقع الأدبي</h1><p>مكان لتتعلم اللغة والأدب وتقرأ وتكتب وتشارك غيرك، بهدوء أو عبر رحلات بحرية.</p>
+       <div class="actions"><a class="btn" href="#maps">اكتشف حكايتنا</a><a class="btn ghost" href="#island/${j.id}">ابدأ أول درس</a></div>`;
+  return `<section class="hero">${lanterns}${hero}</section>
+    ${wrap(`<section class="block"><h2>اكتشف خرائطنا</h2><div class="grid">${MAPS.map((m, n) => mapCard(m, n, '#maps/' + m.id)).join('')}</div></section>
+    <section class="block"><h2>دفتر رحلتك</h2><div class="journal"><div class="card">
+      <p><strong>الآن:</strong> ${j.name} — ${LESSON.title}<br><strong>لاحقًا:</strong> ${ISLANDS.filter(i => i !== j).slice(0, 2).map(i => i.name).join('، ')}</p>
+      <a class="btn sm" href="#island/${j.id}">تابع الخطة</a></div></div></section>
+    <section class="block"><h2>المستجدات</h2><ul class="news">${NEWS.map(n => `<li>${n}</li>`).join('')}</ul></section>`)}`;
+};
+
+/* js/views/maps.js */
+App.views.maps = id => {
+  const m = id && mapOf(id);
+  if (!m) return wrap(`<h1>الخرائط</h1><p>اختر خريطة لترى مجالاتها.</p><div class="grid">${MAPS.map((x, n) => mapCard(x, n, '#maps/' + x.id)).join('')}</div>`);
+  const sw = `<div class="switch" role="group" aria-label="طريقة العرض">
+    <button class="btn sm" data-mode="visual" aria-pressed="${state.mode === 'visual'}">العرض البصري</button>
+    <button class="btn sm" data-mode="calm" aria-pressed="${state.mode === 'calm'}">العرض المباشر</button></div>`;
+  let body;
+  if (!m.islands.length) body = '<p class="note">لم تُحدَّد وظيفة هذه الخريطة بعد.</p>';
+  else if (state.mode === 'visual') {
+    body = `<div class="sea" role="group" aria-label="خريطة ${m.name}"><span class="sign sea-title">${m.name}</span>
+      ${m.islands.map((i, n) => `<button class="isle" style="right:${i.x}%;top:${i.y}%" data-isle="${i.id}" aria-pressed="false" aria-label="جزيرة ${i.name}">${isleSVG(n)}<span class="sign">${i.name}</span></button>
+        <span class="ship" style="right:${Math.max(i.x - 16, 4)}%;top:${Math.min(i.y + 16, 88)}%;animation-delay:${n * 1.1}s">${shipSVG()}</span>`).join('')}
+      ${compassSVG()}</div>
+      <div id="isleCard" class="card isle-card" aria-live="polite"><p>المس جزيرة لتعرف حالتها.</p></div>`;
+  } else {
+    body = `<div class="grid">${m.islands.map(i => `<article class="card"><h3>${i.name}</h3><p>${i.ships} سفن • ${i.active} عضوًا نشطًا</p>
+      <a class="btn sm" href="#island/${i.id}">افتح المجال</a></article>`).join('')}</div>`;
+  }
+  return wrap(`<p class="crumb"><a href="#maps">الخرائط</a> / ${m.name}</p><h1>${m.name}</h1><p>${m.blurb}</p>${sw}${body}
+    <p class="note">أعداد السفن والأعضاء تجريبية، وتصبح فعلية عند الربط بالخادم.</p>`);
+};
+
+/* js/views/island.js */
+App.views.island = id => {
+  const i = islandOf(id); if (!i) return wrap('<p>لم نجد هذه الجزيرة.</p>');
+  const m = mapOf(i.map);
+  state.last = id; save();
+  return `<section class="hero small"><span class="sign" style="font-size:1.1rem">${m.name}</span><h1>جزيرة ${i.name}</h1>
+    <p><span class="tag${state.done[id] ? ' on' : ''}">${state.done[id] ? 'أنجزت درسها' : 'لم تبدأ بعد'}</span> ${i.ships} سفن • ${i.active} عضوًا نشطًا</p></section>
+    ${wrap(`<p class="crumb"><a href="#maps">الخرائط</a> / <a href="#maps/${m.id}">${m.name}</a> / ${i.name}</p>
+    <div class="switch"><a class="btn sm line" href="#maps/${m.id}" data-mode-set="visual">اعرض الجزيرة على الخريطة</a></div>
+    <div class="zones">${ZONES.map(z => `<article class="plaque"><h3>${z[0] === 'council' ? i.council : z[1]}</h3><p>${z[2]}</p>
+      ${z[0] === 'lessons' ? `<button class="btn sm" data-lesson="${i.id}">افتح الدرس</button>` : '<span class="soon">قريبًا في النسخة التالية</span>'}</article>`).join('')}</div>
+    <div id="lessonBox"></div>`)}`;
+};
+App.openLesson = id => {
+  $('#lessonBox').innerHTML = `<article class="lesson" aria-live="polite"><h2>${LESSON.title}</h2><p>${LESSON.text}</p>
+    <div class="q"><strong>تمرين:</strong> ${LESSON.q}
+    ${LESSON.opts.map((o, n) => `<label><input type="radio" name="a" value="${n}"> ${o}</label>`).join('')}
+    <button class="btn sm" id="check">تحقق من إجابتي</button><p class="msg" id="msg"></p></div>
+    <button class="btn line sm" id="closeLesson">أغلق الدرس وارجع</button></article>`;
+  $('#lessonBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('#check').onclick = () => {
+    const v = document.querySelector('input[name=a]:checked'), msg = $('#msg');
+    if (!v) { msg.textContent = 'اختر إجابة أولًا.'; return; }
+    if (+v.value === LESSON.ok) { state.done[id] = true; save(); msg.textContent = 'إجابة صحيحة، وحُفظ تقدمك.'; }
+    else msg.textContent = 'ليست الإجابة الصحيحة. تذكّر أن المفعول به يقع عليه الفعل.';
+  };
+  $('#closeLesson').onclick = () => { $('#lessonBox').innerHTML = ''; window.scrollTo({ top: 0 }); };
+};
+
+/* js/views/challenges.js */
+App.views.challenges = () => wrap(`<h1>التحديات</h1><p>الانضمام اختياري، والتعلم الهادئ متاح دائمًا دون رحلات.</p>
+  <div class="grid">${TRIPS.map(t => `<article class="frame" style="--c:var(--blue);text-align:right"><h3>${t.name}</h3>
+    <p><span class="tag">${t.status}</span> ${t.level} • ${t.tasks}</p>
+    <p>الجزيرة: ${islandOf(t.island).name}<br>${t.ships} سفن • ${t.members} أعضاء<br>${t.when}</p>
+    <p class="note">شروط الانضمام والفوز تُعلن قبل التسجيل.</p>
+    ${t.status === 'سابقة' ? '' : `<button class="btn sm" data-join="${t.id}">أنشئ سفينتك</button>`}</article>`).join('')}</div>
+  <section class="block"><h2>سفينتك</h2>${state.ship
+    ? `<div class="card"><h3>${esc(state.ship.name)}</h3><p>رحلة: ${esc(state.ship.trip)}. أنت القائد.</p></div>`
+    : '<p class="note">لم تنشئ سفينة بعد.</p>'}<div id="shipForm"></div></section>`);
+
+/* js/views/profile.js */
+App.views.profile = () => {
+  const done = Object.keys(state.done).length;
+  return wrap(`<h1>الملف الشخصي</h1><div class="grid">
+    <div class="card"><h3>المستوى</h3><p>${done > 1 ? 'متوسط' : 'مبتدئ'}</p></div>
+    <div class="card"><h3>النقاط</h3><p>${done * 50}</p></div>
+    <div class="card"><h3>الإنجازات</h3><p>${done ? 'أنجزت ' + done + ' جزر' : 'لا إنجازات بعد'}</p></div></div>
+    <section class="block"><h2>بيتك على الخريطة</h2><a class="btn" href="#maps">رؤية بيت العضو على الخريطة</a></section>
+    <p class="note">يمكنك قراءة ملفك دون دخول الخريطة.</p>`);
+};
+
+/* js/components/guide.js */
+/* المرشد: ردود جاهزة الآن، ويُربط لاحقًا بمحادثة ذكية */
+App.toggleGuide = open => {
+  $('#guide').hidden = !open; $('#guideBtn').setAttribute('aria-expanded', open);
+  if (open && !$('#guideOpts').children.length) {
+    $('#guideLog').textContent = 'مرحبًا! اختر سؤالًا:';
+    Object.keys(ANSWERS).forEach(q => {
+      const b = document.createElement('button');
+      b.className = 'btn sm'; b.textContent = q;
+      b.onclick = () => { $('#guideLog').textContent = ANSWERS[q]; };
+      $('#guideOpts').append(b);
+    });
+  }
+};
+$('#guideBtn').innerHTML = mascotSVG();
+$('#guideBtn').onclick = () => App.toggleGuide($('#guide').hidden);
+$('#guideClose').onclick = () => App.toggleGuide(false);
+
+/* js/core/router.js */
+/* التوجيه بالـ hash */
+App.route = () => {
+  const [r, arg] = (location.hash.slice(1) || 'home').split('/');
+  const fn = App.views[r] || App.views.home;
+  $('#view').innerHTML = fn(arg);
+  const key = r === 'island' ? 'maps' : r;
+  document.querySelectorAll('#nav a').forEach(a => {
+    if (a.dataset.r === key) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  window.scrollTo({ top: 0 }); $('#view').focus({ preventScroll: true });
+};
+window.addEventListener('hashchange', App.route);
+
+/* js/main.js */
+/* التفاعلات العامة ثم التشغيل */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,a'); if (!t) return;
+  if (t.dataset.mode) { state.mode = t.dataset.mode; save(); App.route(); }
+  if (t.dataset.modeSet) { state.mode = t.dataset.modeSet; save(); }
+  if (t.dataset.lesson) App.openLesson(t.dataset.lesson);
+  if (t.dataset.guide !== undefined) App.toggleGuide(true);
+  if (t.dataset.isle) {
+    const i = islandOf(t.dataset.isle);
+    document.querySelectorAll('.isle').forEach(b => b.setAttribute('aria-pressed', b === t));
+    $('#isleCard').innerHTML = `<h3>${i.name}</h3><p>${i.ships} سفن مبحرة • ${i.active} عضوًا نشطًا</p><a class="btn sm" href="#island/${i.id}">ادخل الجزيرة</a>`;
+  }
+  if (t.dataset.join) {
+    const trip = TRIPS.find(x => x.id === t.dataset.join);
+    $('#shipForm').innerHTML = `<form class="ship-form"><input required aria-label="اسم السفينة" placeholder="اسم سفينتك" maxlength="30"><button class="btn">أنشئ السفينة</button></form>`;
+    $('#shipForm form').onsubmit = ev => { ev.preventDefault();
+      state.ship = { name: $('#shipForm input').value, trip: trip.name }; save(); App.route(); };
+    $('#shipForm input').focus();
+  }
+});
+App.route();
+
+</script>
 </body>
 </html>
